@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site avec fond animé</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .content {
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Style pour l'image */
+        .site-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .solde-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .solde-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .solde-display {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .continuer-button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .continuer-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .solde-amount {
+            color: #ffeb3b;
+            font-size: 28px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Styles pour la page arc-en-ciel */
+        .rainbow-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(124deg, 
+                #ff2400, #e81d1d, #e8b71d, #e3e81d, 
+                #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            animation: rainbow 18s ease infinite;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 82% }
+            50% { background-position: 100% 19% }
+            100% { background-position: 0% 82% }
+        }
+
+        .welcome-text {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+
+        /* Style pour l'image dans la page arc-en-ciel */
+        .welcome-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin: 20px 0;
+            border: 4px solid white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .home-button {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .home-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Première page avec le solde -->
+    <div class="content" id="mainPage">
+        <!-- Image ajoutée ici -->
+        <img src="https://via.placeholder.com/150" alt="Logo du site" class="site-logo" id="mainLogo">
+        <h1>Mon Site Web</h1>
+        <p>Découvrez votre solde en un clic !</p>
+        
+        <button class="solde-button" onclick="afficherSolde()">
+            Voir mon solde
+        </button>
+        
+        <div class="solde-display" id="soldeDisplay">
+            Votre solde actuel : <span class="solde-amount">100 $</span>
+        </div>
+
+        <button class="continuer-button" id="continuerButton" onclick="afficherPageArcEnCiel()">
+            Continuer →
+        </button>
+    </div>
+
+    <!-- Deuxième page arc-en-ciel -->
+    <div class="rainbow-page" id="rainbowPage">
+        <!-- Image ajoutée ici aussi -->
+        <img src="https://via.placeholder.com/200" alt="Bienvenue" class="welcome-image" id="welcomeImage">
+        <div class="welcome-text">🎉 Bienvenue ! 🎉</div>
+        <div class="subtitle">Merci d'avoir consulté votre solde</div>
+        <p>Vous avez accédé à la zone premium de notre site</p>
+        <button class="home-button" onclick="retourAccueil()">Retour à l'accueil</button>
+    </div>
+
+    <script>
+        // Fonction pour changer dynamiquement les images (optionnel)
+        function chargerImages() {
+            // Remplacez ces URLs par les chemins de vos images
+            const logoUrl = "https://via.placeholder.com/150/007bff/ffffff?text=LOGO";
+            const welcomeUrl = "https://via.placeholder.com/200/28a745/ffffff?text=BIENVENUE";
+            
+            document.getElementById('mainLogo').src = logoUrl;
+            document.getElementById('welcomeImage').src = welcomeUrl;
+        }
+
+        // Appeler la fonction au chargement de la page
+        window.onload = chargerImages;
+
+        function afficherSolde() {
+            const soldeDisplay = document.getElementById('soldeDisplay');
+            const continuerButton = document.getElementById('continuerButton');
+            
+            // Afficher le solde avec une animation
+            soldeDisplay.style.display = 'block';
+            
+            // Optionnel : Ajouter un effet de comptage
+            let montant = 0;
+            const target = 100;
+            const duration = 1000; // 1 seconde
+            const steps = 20;
+            const increment = target / steps;
+            const interval = duration / steps;
+            
+            const counter = setInterval(() => {
+                montant += increment;
+                if (montant >= target) {
+                    montant = target;
+                    clearInterval(counter);
+                    
+                    // Afficher le bouton continuer après le comptage
+                    setTimeout(() => {
+                        continuerButton.style.display = 'block';
+                    }, 300);
+                }
+                document.querySelector('.solde-amount').textContent = Math.round(montant) + ' $';
+            }, interval);
+            
+            // Empêcher les clics multiples
+            event.target.disabled = true;
+            setTimeout(() => {
+                event.target.disabled = false;
+            }, 2000);
+        }
+        
+        function afficherPageArcEnCiel() {
+            // Masquer la page principale
+            document.getElementById('mainPage').style.display = 'none';
+            
+            // Afficher la page arc-en-ciel
+            document.getElementById('rainbowPage').style.display = 'flex';
+            
+            // Ajouter une animation d'apparition
+            document.getElementById('rainbowPage').style.animation = 'fadeIn 0.5s ease';
+        }
+        
+        function retourAccueil() {
+            // Masquer la page arc-en-ciel
+            document.getElementById('rainbowPage').style.display = 'none';
+            
+            // Afficher à nouveau la page principale
+            document.getElementById('mainPage').style.display = 'block';
+            
+            // Réinitialiser l'état
+            document.getElementById('soldeDisplay').style.display = 'none';
+            document.getElementById('continuerButton').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
